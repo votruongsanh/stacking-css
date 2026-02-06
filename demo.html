@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Z-Index & Stacking Context Demo</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎨 CSS Z-Index & Stacking Context Demo</h1>
+      <p>Minh họa các quy tắc về z-index và stacking context trong CSS</p>
+    </header>
+
+    <main>
+      <!-- Demo 1: Basic z-index with position -->
+      <section class="demo-section">
+        <h2>1. Z-Index cơ bản với Position</h2>
+        <p class="description">
+          z-index chỉ hoạt động khi element có <code>position</code> khác
+          <code>static</code>
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="box box-red static">
+              Static<br />z-index: 10<br />❌ Không hoạt động
+            </div>
+            <div class="box box-blue static overlap">
+              Static<br />z-index: 5<br />❌ Không hoạt động
+            </div>
+          </div>
+
+          <div class="example-box">
+            <div class="box box-red positioned" style="z-index: 10">
+              Relative<br />z-index: 10<br />✅ Hoạt động
+            </div>
+            <div class="box box-blue positioned overlap" style="z-index: 5">
+              Relative<br />z-index: 5<br />✅ Hoạt động
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 2: Transform creates stacking context -->
+      <section class="demo-section">
+        <h2>2. Transform tạo Stacking Context</h2>
+        <p class="description">
+          <code>transform</code> luôn tạo stacking context mới, con không thể
+          vượt ra ngoài
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-transform">
+              Parent (no transform)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Có thể vượt lên
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-transform">
+              Parent (transform: translateZ(0))
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 3: Opacity creates stacking context -->
+      <section class="demo-section">
+        <h2>3. Opacity tạo Stacking Context</h2>
+        <p class="description">
+          <code>opacity &lt; 1</code> tạo stacking context, z-index con bị giới
+          hạn
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-opacity">
+              Parent (opacity: 1)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Vượt lên được
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-opacity">
+              Parent (opacity: 0.9)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 3.1: Filter creates stacking context -->
+      <section class="demo-section">
+        <h2>3.1. Filter tạo Stacking Context</h2>
+        <p class="description">
+          <code>filter</code> khác <code>none</code> tạo stacking context mới
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-filter">
+              Parent (no filter)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Vượt lên được
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-filter">
+              Parent (filter: blur(0.5px))
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 3.2: Perspective creates stacking context -->
+      <section class="demo-section">
+        <h2>3.2. Perspective tạo Stacking Context</h2>
+        <p class="description">
+          <code>perspective</code> khác <code>none</code> tạo stacking context
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-perspective">
+              Parent (no perspective)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Vượt lên được
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-perspective">
+              Parent (perspective: 1000px)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 3.3: Mix-blend-mode creates stacking context -->
+      <section class="demo-section">
+        <h2>3.3. Mix-Blend-Mode tạo Stacking Context</h2>
+        <p class="description">
+          <code>mix-blend-mode</code> khác <code>normal</code> tạo stacking
+          context
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-blend">
+              Parent (no blend mode)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Vượt lên được
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-blend">
+              Parent (mix-blend-mode: multiply)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 3.4: Isolation creates stacking context -->
+      <section class="demo-section">
+        <h2>3.4. Isolation: Isolate tạo Stacking Context</h2>
+        <p class="description">
+          <code>isolation: isolate</code> tạo stacking context một cách rõ ràng
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-isolation">
+              Parent (isolation: auto)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Vượt lên được
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-isolation">
+              Parent (isolation: isolate)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 3.5: Will-change creates stacking context -->
+      <section class="demo-section">
+        <h2>3.5. Will-Change tạo Stacking Context</h2>
+        <p class="description">
+          <code>will-change: transform/opacity</code> thường tạo stacking
+          context trong thực tế
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="parent-box no-will-change">
+              Parent (no will-change)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />✅ Vượt lên được
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+
+          <div class="example-box">
+            <div class="parent-box with-will-change">
+              Parent (will-change: transform)
+              <div class="child-box high-z">
+                Child<br />z-index: 9999<br />❌ Bị khóa trong parent
+              </div>
+            </div>
+            <div class="sibling-box">Sibling<br />z-index: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 4: Overflow hidden -->
+      <section class="demo-section">
+        <h2>4. Overflow Hidden</h2>
+        <p class="description">
+          <code>overflow: hidden</code> KHÔNG tạo stacking context, nhưng cắt
+          hiển thị
+        </p>
+
+        <div class="demo-container">
+          <div class="example-box">
+            <div class="overflow-container no-overflow">
+              Container (overflow: visible)
+              <div class="overflow-child">
+                Child<br />z-index: 10<br />✅ Hiển thị đầy đủ
+              </div>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <div class="overflow-container with-overflow">
+              Container (overflow: hidden)
+              <div class="overflow-child">
+                Child<br />z-index: 10<br />⚠️ Bị cắt (clip)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 5: Flexbox z-index -->
+      <section class="demo-section">
+        <h2>5. Z-Index trong Flexbox</h2>
+        <p class="description">
+          Flex item có thể dùng z-index mà KHÔNG cần position
+        </p>
+
+        <div class="demo-container">
+          <div class="flex-container">
+            <div class="flex-item item-1">Flex Item 1<br />z-index: 1</div>
+            <div class="flex-item item-2">
+              Flex Item 2<br />z-index: 3<br />✅ Lên trên
+            </div>
+            <div class="flex-item item-3">Flex Item 3<br />z-index: 2</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 6: Grid z-index -->
+      <section class="demo-section">
+        <h2>6. Z-Index trong Grid</h2>
+        <p class="description">
+          Grid item có thể overlap và dùng z-index KHÔNG cần position
+        </p>
+
+        <div class="demo-container">
+          <div class="grid-container">
+            <div class="grid-item grid-1">Grid 1<br />z-index: 1</div>
+            <div class="grid-item grid-2">
+              Grid 2<br />z-index: 3<br />✅ Lên trên
+            </div>
+            <div class="grid-item grid-3">Grid 3<br />z-index: 2</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 7: Z-Index Scale System -->
+      <section class="demo-section">
+        <h2>7. Hệ thống Z-Index Scale</h2>
+        <p class="description">
+          Sử dụng CSS variables để quản lý z-index có hệ thống
+        </p>
+
+        <div class="demo-container">
+          <div class="scale-demo">
+            <div class="layer layer-base">Base Layer (z: 1)</div>
+            <div class="layer layer-dropdown">Dropdown (z: 100)</div>
+            <div class="layer layer-modal">Modal (z: 1000)</div>
+            <div class="layer layer-toast">Toast (z: 1100)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 8: Interactive Debug Tool -->
+      <section class="demo-section">
+        <h2>8. Debug Tool - Tương tác</h2>
+        <p class="description">
+          Thử nghiệm các thuộc tính và xem ảnh hưởng đến stacking context
+        </p>
+
+        <div class="debug-container">
+          <div class="controls">
+            <h3>Parent Controls</h3>
+            <label>
+              <input type="checkbox" id="parentTransform" /> Transform
+            </label>
+            <label>
+              <input type="checkbox" id="parentOpacity" /> Opacity &lt; 1
+            </label>
+            <label>
+              <input type="checkbox" id="parentOverflow" /> Overflow Hidden
+            </label>
+            <label>
+              <input type="checkbox" id="parentPosition" /> Position Relative
+            </label>
+
+            <h3>Child Controls</h3>
+            <label>
+              Z-Index:
+              <input
+                type="range"
+                id="childZIndex"
+                min="1"
+                max="100"
+                value="50"
+              />
+              <span id="zIndexValue">50</span>
+            </label>
+            <label>
+              <input type="checkbox" id="childPosition" checked /> Position
+              Relative
+            </label>
+          </div>
+
+          <div class="debug-demo">
+            <div id="debugParent" class="debug-parent">
+              Parent
+              <div id="debugChild" class="debug-child">
+                Child<br />z-index: <span id="childZDisplay">50</span>
+              </div>
+            </div>
+            <div class="debug-sibling">Sibling<br />z-index: 10</div>
+          </div>
+
+          <div class="debug-info">
+            <h3>Trạng thái hiện tại:</h3>
+            <div id="debugStatus"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo 9: Common Pitfalls -->
+      <section class="demo-section">
+        <h2>9. Lỗi thường gặp</h2>
+        <p class="description">
+          Các tình huống z-index không hoạt động như mong đợi
+        </p>
+
+        <div class="demo-container pitfalls">
+          <div class="pitfall-example">
+            <h3>❌ Lỗi: z-index cao nhưng vẫn bị che</h3>
+            <div class="pitfall-parent">
+              Parent (transform + z-index: 1)
+              <div class="pitfall-child">
+                Child z-index: 9999<br />
+                ❌ Vẫn bị che
+              </div>
+            </div>
+            <div class="pitfall-sibling">
+              Sibling z-index: 2<br />
+              ✅ Lên trên
+            </div>
+          </div>
+
+          <div class="pitfall-solution">
+            <h3>✅ Giải pháp: Tăng z-index của parent</h3>
+            <div class="pitfall-parent-fixed">
+              Parent (transform + z-index: 3)
+              <div class="pitfall-child">
+                Child z-index: 9999<br />
+                ✅ Hiển thị đúng
+              </div>
+            </div>
+            <div class="pitfall-sibling">
+              Sibling z-index: 2<br />
+              ✅ Bị che
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist -->
+      <section class="demo-section checklist-section">
+        <h2>📋 Checklist Debug Z-Index</h2>
+        <div class="checklist">
+          <div class="checklist-item">
+            <span class="number">1</span>
+            <div>
+              <strong>Element có position chưa?</strong>
+              <p>z-index cần position: relative/absolute/fixed/sticky</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <span class="number">2</span>
+            <div>
+              <strong>Cha có transform không?</strong>
+              <p>transform tạo stacking context, con không vượt ra được</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <span class="number">3</span>
+            <div>
+              <strong>Cha có opacity &lt; 1 không?</strong>
+              <p>opacity &lt; 1 cũng tạo stacking context</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <span class="number">4</span>
+            <div>
+              <strong>Có overflow: hidden không?</strong>
+              <p>overflow cắt hiển thị, không phải vấn đề z-index</p>
+            </div>
+          </div>
+          <div class="checklist-item">
+            <span class="number">5</span>
+            <div>
+              <strong>Có cùng stacking context không?</strong>
+              <p>z-index chỉ so sánh được trong cùng context</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HTML -->
+    </main>
+
+    <script src="demo.js"></script>
+  </body>
+</html>
